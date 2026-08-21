@@ -41,25 +41,24 @@ jobs:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 
       # Despliega (o actualiza) el contenedor en Azure Container Instances
+      # Se usa Azure CLI directamente porque azure/aci-deploy@v1 tiene
+      # un bug conocido de compatibilidad con la API actual de Azure
       - name: Deploy a Container Instances
-        uses: azure/aci-deploy@v1
+        uses: azure/CLI@v2
         with:
-          resource-group: rg-pipeline-videojuegos
-          dns-name-label: api-juegos-${{ github.repository_owner }}
-          image: ${{ secrets.ACR_LOGIN_SERVER }}/api-juegos:${{ github.sha }}
-          registry-login-server: ${{ secrets.ACR_LOGIN_SERVER }}
-          registry-username: ${{ secrets.ACR_USERNAME }}
-          registry-password: ${{ secrets.ACR_PASSWORD }}
-          name: aci-api-juegos
-          location: centralus
-          ports: 3001
-          environment-variables: |
-            DB_HOST=${{ secrets.DB_HOST }}
-            DB_PORT=5432
-            DB_NAME=juegos_db
-            DB_USER=apiuser
-            DB_DIALECT=postgres
-            DB_SSL=true
-            PORT=3001
-          secure-environment-variables: |
-            DB_PASSWORD=${{ secrets.DB_PASSWORD }}
+          inlineScript: |
+            az container create \
+              --resource-group rg-pipeline-videojuegos \
+              --name aci-api-juegos \
+              --image ${{ secrets.ACR_LOGIN_SERVER }}/api-juegos:${{ github.sha }} \
+              --registry-login-server ${{ secrets.ACR_LOGIN_SERVER }} \
+              --registry-username ${{ secrets.ACR_USERNAME }} \
+              --registry-password ${{ secrets.ACR_PASSWORD }} \
+              --dns-name-label api-juegos-${{ github.repository_owner }} \
+              --ports 3001 \
+              --os-type Linux \
+              --location centralus \
+              --cpu 1 \
+              --memory 1 \
+              --environment-variables DB_HOST=${{ secrets.DB_HOST }} DB_PORT=5432 DB_NAME=juegos_db DB_USER=apiuser DB_DIALECT=postgres DB_SSL=true PORT=3001 \
+              --secure-environment-variables DB_PASSWORD=${{ secrets.DB_PASSWORD }}
