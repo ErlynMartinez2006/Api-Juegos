@@ -49,12 +49,12 @@ jobs:
           inlineScript: |
             az container create \
               --resource-group rg-pipeline-videojuegos \
-              --name aci-api-juegos \
+              --name  aci-api-juegos-v2 \
               --image ${{ secrets.ACR_LOGIN_SERVER }}/api-juegos:${{ github.sha }} \
               --registry-login-server ${{ secrets.ACR_LOGIN_SERVER }} \
               --registry-username ${{ secrets.ACR_USERNAME }} \
               --registry-password ${{ secrets.ACR_PASSWORD }} \
-              --dns-name-label api-juegos-${{ github.repository_owner }} \
+              --dns-name-label api-juegos-v2-${{ github.repository_owner }} \
               --ports 3001 \
               --os-type Linux \
               --location centralus \
