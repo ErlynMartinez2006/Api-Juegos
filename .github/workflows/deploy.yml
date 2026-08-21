@@ -57,7 +57,7 @@ jobs:
               --dns-name-label api-juegos-${{ github.repository_owner }} \
               --ports 3001 \
               --os-type Linux \
-              --location eastus2 \
+              --location centralus \
               --cpu 1 \
               --memory 1 \
               --environment-variables DB_HOST=${{ secrets.DB_HOST }} DB_PORT=5432 DB_NAME=juegos_db DB_USER=apiuser DB_DIALECT=postgres DB_SSL=true PORT=3001 \
