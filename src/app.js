@@ -27,7 +27,13 @@ const iniciarServidor = async () => {
     await sequelize.authenticate();
     console.log('Conexión a la base de datos establecida correctamente.');
 
-    await sequelize.sync(); // crea la tabla 'juegos' si no existe
+    const schema = process.env.DB_SCHEMA || 'juegos';
+    await sequelize.createSchema(schema, {}).catch(() => {
+      // El schema ya existe, no es un error
+    });
+    console.log(`Schema '${schema}' listo.`);
+
+    await sequelize.sync(); // crea la tabla 'juegos' dentro del schema si no existe
     console.log('Modelos sincronizados con la base de datos.');
 
     app.listen(PORT, () => {

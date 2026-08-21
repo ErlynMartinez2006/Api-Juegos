@@ -9,6 +9,7 @@ const sequelize = new Sequelize(
     host: process.env.DB_HOST,
     port: process.env.DB_PORT,
     dialect: process.env.DB_DIALECT || 'postgres',
+    schema: process.env.DB_SCHEMA || 'juegos',
     dialectOptions: process.env.DB_SSL === 'true' ? {
       ssl: {
         require: true,
