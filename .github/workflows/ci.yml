@@ -1,0 +1,29 @@
+name: CI - api-juegos
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Verificar sintaxis de los archivos
+        run: |
+          for f in $(find src -name "*.js"); do
+            node -c "$f"
+          done

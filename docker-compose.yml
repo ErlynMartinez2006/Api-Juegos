@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  api-juegos:
+    build: .
+    container_name: api-juegos
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      DB_NAME: juegos_db
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_HOST: db-juegos
+      DB_PORT: 5432
+      DB_DIALECT: postgres
+    depends_on:
+      - db-juegos
+    networks:
+      - proyecto-net
+    restart: unless-stopped
+
+  db-juegos:
+    image: postgres:16-alpine
+    container_name: db-juegos
+    environment:
+      POSTGRES_DB: juegos_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - juegos_data:/var/lib/postgresql/data
+    networks:
+      - proyecto-net
+
+volumes:
+  juegos_data:
+
+networks:
+  proyecto-net:
+    name: proyecto-net
+    external: true
