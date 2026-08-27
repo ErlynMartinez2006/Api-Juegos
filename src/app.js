@@ -36,6 +36,8 @@ const iniciarServidor = async () => {
     await sequelize.sync(); // crea la tabla 'juegos' dentro del schema si no existe
     console.log('Modelos sincronizados con la base de datos.');
 
+    console.log(`Prueba de conexión a la base de datos: ${process.env.DB_HOST}:${process.env.DB_PORT}/${process.env.DB_NAME}`);
+
     app.listen(PORT, () => {
       console.log(`API de Juegos corriendo en http://localhost:${PORT}`);
     });
